@@ -21,7 +21,7 @@ export const skillGroups = [
   {
     key: 'software',
     label: 'Software Development & Analysis',
-    items: ['REST API Development', 'JWT Authentication', 'Agile/Scrum', 'Requirements Analysis', 'User Stories', 'Usability Testing'],
+    items: ['REST API Development', 'JWT Authentication','SDLC', 'Agile/Scrum', 'Requirements Analysis', 'User Stories', 'Usability Testing'],
   },
   {
     key: 'soft',
