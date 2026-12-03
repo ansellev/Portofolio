@@ -70,35 +70,35 @@ scripts/check-content.mjs    pemeriksa kelengkapan konten
 
 ## Cara mengubah dan menambah
 
-| Yang ingin dilakukan                                | Yang diubah                                                                                                                                                                                       |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ganti bio, peran, tagline                           | `src/content/profile.js`                                                                                                                                                                          |
-| Tambah pendidikan                                   | tambah satu objek di `src/content/education.js` (`end: null` = masih berlangsung, `gpa` opsional)                                                                                                 |
-| Tambah skill                                        | tambah item di kelompok yang sesuai di `src/content/skills.js`. Teks biasa (`'Figma'`) atau `{ id: '...', en: '...' }`                                                                            |
-| Tambah sertifikasi atau penghargaan                 | tambah satu objek di `src/content/certifications.js`; gambarnya ditaruh di `src/assets/images/certificates/` lalu nama filenya ditulis di field `image`                                           |
-| Tambah project baru                                 | tambah satu objek di `src/content/projects.js` dan taruh fotonya di `src/assets/images/projects/` (lihat bagian "Menambah project baru" di bawah)                                                 |
-| Ubah kekuatan gradien warna di dasar kartu          | `--card-tint-alpha` di `src/styles/tokens.css` (terang dan gelap terpisah); 0 = tanpa gradien                                                                                                     |
-| Ubah warna, kecerahan, atau warna cadangan gradien  | `src/lib/cardTint.js`: `LIGHTNESS`, batas jenuh, `FALLBACK` (untuk gambar tanpa warna); pencarian warna di `src/lib/imageAccent.js`                                                               |
-| Warna kartu tidak berganti saat foto berganti       | `TINT_FOLLOWS_PHOTO = false` di `src/lib/cardTint.js` (warna selalu dari foto pertama)                                                                                                            |
-| Ubah tipe project atau urutan filter                | `src/content/projectTypes.js`; label tipenya di `projects.types` pada `locales/id.js` dan `en.js`                                                                                                 |
-| Ubah ukuran, jarak, atau bayangan carousel          | `src/styles/coverflow.css` (`--card-w` = lebar kartu, `--step` = jarak slide samping); bayangan dan latar slide tengah di `--coverflow-shadow-active` dan `--coverflow-card-bg` pada `tokens.css` |
-| Tambah pengalaman organisasi                        | tambah satu objek di `src/content/experiences.js` dan taruh fotonya di `src/assets/images/experiences/` (lihat bagian "Menambah pengalaman organisasi")                                           |
-| Ubah kartu "Kenal lebih jauh" (teks, tombol, warna) | `src/content/explore.js`: `description`, `label`, tujuan `to`, dan `hue` (warna gradien, 0-360); judul bagiannya di `sections.explore` pada `locales`                                             |
-| Tambah media sosial                                 | tambah satu objek di `socials` pada `profile.js`. Platform baru: daftarkan ikonnya di `components/ui/socialPlatforms.js`                                                                          |
-| Ubah teks tombol atau judul bagian                  | `src/i18n/locales/id.js` dan `en.js` (struktur kuncinya harus sama)                                                                                                                               |
-| Tambah halaman                                      | 1) buat `src/pages/<nama>/<Nama>Page.jsx`, 2) tambah satu baris di `src/config/routes.jsx`, 3) isi `nav.<key>` dan `pageTitles.<key>` di kedua berkas locales                                     |
-| Tambah bahasa                                       | buat `locales/<kode>.js`, daftarkan di `locales/index.js` dan `i18n/languages.js`, lalu isi `{ <kode>: '...' }` di semua teks dua bahasa                                                          |
-| Ganti warna, font, radius                           | `src/styles/tokens.css`: blok `@theme` = tema terang, blok `:root[data-theme='dark']` = tema gelap                                                                                                |
-| Ubah tampilan kaca                                  | `src/styles/glass.css` (atau `GlassPanel.jsx` untuk bentuk dan radius)                                                                                                                            |
-| Ubah panel kaca peran dan grid sosial di hero       | `.hero-intro` dan `.hero-socials` di `styles/hero.css`; keduanya berbagi satu baris grid di `HeroSection.jsx` sehingga tepi atas dan bawahnya selalu sejajar                                      |
-| Ubah animasi gelombang                              | bentuk dan kepadatan di `components/effects/DigitalWave/waveConfig.js` (`WAVE_PARAMS`); warna dan kepudaran per tema di `WAVE_PALETTES` pada berkas yang sama                                     |
-| Ubah gelombang garis di kartu Kontak                | `components/effects/ContourWaves/contourConfig.js`: `CONTOUR_PALETTES` (warna dan ketebalan per tema), `CONTOUR_PARAMS` (jarak antar garis, tinggi dan kecepatan gelombang)                       |
-| Perbarui CV yang diunduh                            | ganti file `public/cv/Anselmus_Levin_Lukman_CV.pdf` dengan CV terbaru (nama file tetap sama); nama file dan alamatnya diatur di `CV_FILE` pada `src/config/site.js`                               |
-| Ubah seberapa samar gelombang di kartu Kontak       | `.contact-waves` pada `styles/base.css`: bagian tengah (tempat teks) dibuat samar dengan mask; naikkan angka alfa agar garisnya lebih tegas                                                       |
-| Ubah latar gradasi halaman                          | `src/styles/base.css`: `body::before` = tema terang, `body::after` = tema gelap                                                                                                                   |
-| Ubah ikon atau animasi tombol tema                  | bentuk di `components/ui/SunMoonIcon.jsx`, gerakannya di `src/styles/theme.css`                                                                                                                   |
-| Matikan efek hover atau animasi naik di satu frame  | `<GlassPanel glow={false}>` (efek hover)                                                                                                                                                          |
-| Ganti foto                                          | `src/assets/images/hero-cutout.webp` (hero) dan `profile-photo.png` (bagian Tentang Saya), nama berkas tetap sama                                                                                 |
+| Yang ingin dilakukan | Yang diubah |
+|---|---|
+| Ganti bio, peran, tagline | `src/content/profile.js` |
+| Tambah pendidikan | tambah satu objek di `src/content/education.js` (`end: null` = masih berlangsung, `gpa` opsional) |
+| Tambah skill | tambah item di kelompok yang sesuai di `src/content/skills.js`. Teks biasa (`'Figma'`) atau `{ id: '...', en: '...' }` |
+| Tambah sertifikasi atau penghargaan | tambah satu objek di `src/content/certifications.js`; gambarnya ditaruh di `src/assets/images/certificates/` lalu nama filenya ditulis di field `image` |
+| Tambah project baru | tambah satu objek di `src/content/projects.js` dan taruh fotonya di `src/assets/images/projects/` |
+| Ubah kekuatan gradien warna di dasar kartu | `--card-tint-alpha` di `src/styles/tokens.css` (terang dan gelap terpisah); 0 = tanpa gradien |
+| Ubah warna, kecerahan, atau warna cadangan gradien | `src/lib/cardTint.js`: `LIGHTNESS`, batas jenuh, `FALLBACK`; pencarian warna di `src/lib/imageAccent.js` |
+| Warna kartu tidak berganti saat foto berganti | `TINT_FOLLOWS_PHOTO = false` di `src/lib/cardTint.js` |
+| Ubah tipe project atau urutan filter | `src/content/projectTypes.js`; label tipenya di `projects.types` pada `locales/id.js` dan `en.js` |
+| Ubah ukuran, jarak, atau bayangan carousel | `src/styles/coverflow.css` dan token carousel di `tokens.css` |
+| Tambah pengalaman organisasi | tambah satu objek di `src/content/experiences.js` dan taruh fotonya di `src/assets/images/experiences/` |
+| Ubah kartu "Kenal lebih jauh" (teks, tombol, warna) | `src/content/explore.js`: `description`, `label`, tujuan `to`, dan `hue` (warna gradien, 0-360); judul bagiannya di `sections.explore` pada `locales` |
+| Tambah media sosial | tambah satu objek di `socials` pada `profile.js`. Platform baru: daftarkan ikonnya di `components/ui/socialPlatforms.js` |
+| Ubah teks tombol atau judul bagian | `src/i18n/locales/id.js` dan `en.js` (struktur kuncinya harus sama) |
+| Tambah halaman | buat halaman di `src/pages/`, daftarkan di `src/config/routes.jsx`, dan isi kedua berkas locales |
+| Tambah bahasa | buat `locales/<kode>.js`, daftarkan di `locales/index.js` dan `i18n/languages.js` |
+| Ganti warna, font, radius | `src/styles/tokens.css` |
+| Ubah tampilan kaca | `src/styles/glass.css` atau `GlassPanel.jsx` |
+| Ubah panel kaca peran dan grid sosial di hero | `.hero-intro` dan `.hero-socials` di `styles/hero.css` |
+| Ubah animasi gelombang | `components/effects/DigitalWave/waveConfig.js` |
+| Ubah gelombang garis di kartu Kontak | `components/effects/ContourWaves/contourConfig.js` |
+| Perbarui CV yang diunduh | ganti `public/cv/Anselmus_Levin_Lukman_CV.pdf`; nama file dan alamatnya diatur di `CV_FILE` pada `src/config/site.js` |
+| Ubah seberapa samar gelombang di kartu Kontak | `.contact-waves` pada `styles/base.css` |
+| Ubah latar gradasi halaman | `src/styles/base.css` |
+| Ubah ikon atau animasi tombol tema | `components/ui/SunMoonIcon.jsx` dan `src/styles/theme.css` |
+| Matikan efek hover atau animasi naik di satu frame | `<GlassPanel glow={false}>` |
+| Ganti foto | `src/assets/images/hero-cutout.webp` dan `profile-photo.png` |
 
 Setelah mengubah konten, jalankan `npm run check:content`: ia akan memberi tahu jika ada teks yang belum diisi di salah satu bahasa.
 
