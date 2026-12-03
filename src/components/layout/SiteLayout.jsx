@@ -32,7 +32,7 @@ export default function SiteLayout() {
   useEffect(() => {
     if (lastPath.current === pathname) return
     lastPath.current = pathname
-    window.scrollTo(0, 0)
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' }) // langsung, bukan meluncur dari bawah
     mainRef.current?.focus({ preventScroll: true })
   }, [pathname])
 

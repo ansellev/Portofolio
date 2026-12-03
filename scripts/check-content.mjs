@@ -9,6 +9,7 @@
  *     link berbentuk http(s), dan minimal punya satu link (GitHub atau demo).
  *  7. Setiap pengalaman: foto ada di src/assets/images/experiences/, dan poin-poin (points)
  *     jumlahnya sama di bahasa Indonesia dan Inggris (termasuk daftar bernomor di dalamnya).
+ *  9. Kartu "Kenal lebih jauh": kind dikenal, dan kartu halaman punya alamat tujuan (`to`).
  *  8. File CV yang ditautkan tombol unduh (CV_FILE di src/config/site.js) ada di folder public/.
  * Jalankan: npm run check:content
  */
@@ -21,8 +22,9 @@ import { education } from '../src/content/education.js'
 import { skillGroups } from '../src/content/skills.js'
 import { certifications } from '../src/content/certifications.js'
 import { projects } from '../src/content/projects.js'
-import { PROJECT_TYPES } from '../src/content/projectTypes.js'
+import { PROJECT_TYPES, typesOf } from '../src/content/projectTypes.js'
 import { experiences } from '../src/content/experiences.js'
+import { exploreLinks } from '../src/content/explore.js'
 import { CV_FILE } from '../src/config/site.js'
 
 const codes = LANGUAGES.map((l) => l.code)
@@ -74,6 +76,7 @@ walk(skillGroups, 'skillGroups')
 walk(certifications, 'certifications')
 walk(projects, 'projects')
 walk(experiences, 'experiences')
+walk(exploreLinks, 'explore')
 
 // 3. key unik
 for (const [name, list] of Object.entries({
@@ -82,6 +85,7 @@ for (const [name, list] of Object.entries({
   certifications,
   projects,
   experiences,
+  exploreLinks,
 })) {
   const keys = list.map((item) => item.key)
   if (keys.some((k) => !k)) problems.push(`${name}: ada item tanpa "key"`)
@@ -114,10 +118,10 @@ for (const item of certifications) {
 for (const project of projects) {
   const label = `projects.${project.key}`
   if (!project.name) problems.push(`${label}: "name" kosong`)
-  if (!PROJECT_TYPES.includes(project.type))
-    problems.push(
-      `${label}: tipe "${project.type}" tidak dikenal (pilihan: ${PROJECT_TYPES.join(', ')})`,
-    )
+  for (const type of typesOf(project)) {
+    if (!PROJECT_TYPES.includes(type))
+      problems.push(`${label}: tipe "${type}" tidak dikenal (pilihan: ${PROJECT_TYPES.join(', ')})`)
+  }
   for (const image of project.images ?? []) {
     const file = new URL(`../src/assets/images/projects/${image}`, import.meta.url)
     if (!existsSync(file))
@@ -149,6 +153,15 @@ for (const experience of experiences) {
     if (!existsSync(file))
       problems.push(`${label}: foto "${image}" tidak ada di src/assets/images/experiences/`)
   }
+}
+
+// 9. kartu "Kenal lebih jauh"
+for (const item of exploreLinks) {
+  const label = `explore.${item.key}`
+  if (!['download', 'page'].includes(item.kind))
+    problems.push(`${label}: kind harus 'download' atau 'page'`)
+  if (item.kind === 'page' && !String(item.to ?? '').startsWith('/'))
+    problems.push(`${label}: kind 'page' memerlukan "to" berupa alamat halaman, mis. '/projects'`)
 }
 
 // 8. file CV

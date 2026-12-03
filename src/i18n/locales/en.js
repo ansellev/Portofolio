@@ -40,6 +40,7 @@ export default {
     education: 'Education',
     skills: 'Skills',
     certs: 'Certifications & Awards',
+    explore: 'Get to know me better',
   },
   education: { present: 'Present', gpa: 'GPA' },
   certs: {

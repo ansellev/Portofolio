@@ -40,6 +40,7 @@ export default {
     education: 'Pendidikan',
     skills: 'Skill',
     certs: 'Sertifikasi & Penghargaan',
+    explore: 'Kenal lebih jauh',
   },
   education: { present: 'Sekarang', gpa: 'IPK' },
   certs: {
