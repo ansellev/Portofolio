@@ -14,6 +14,11 @@ export const skillGroups = [
     items: ['React.js', 'React Native', 'Flutter', 'Kotlin', 'HTML', 'CSS'],
   },
   {
+    key: 'qa',
+    label: 'QA/QC Automation',
+    items: ['Selenium WebDriver', 'Jest', 'Grafana', 'k6'],
+  },
+  {
     key: 'tools',
     label: 'Tools & Technologies',
     items: ['Git', 'Prisma', 'MySQL', 'Supabase', 'Postman', 'Figma', 'Swagger'],
