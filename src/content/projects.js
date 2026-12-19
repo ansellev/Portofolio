@@ -17,7 +17,7 @@
 export const projects = [
   {
     key: 'dineeat',
-    featured: true,
+    featured: false,
     type: ['fullstack'],
     name: 'DineEat',
     stack: ['Flutter', 'Node.js', 'Supabase'],
@@ -105,5 +105,19 @@ export const projects = [
     images: ['tuli-1.png', 'tuli-2.png', 'tuli-3.png'],
     githubUrl: 'https://github.com/SahabatTuli',
     demoUrl: 'https://sahabattuli.com/',
+  },
+  {
+    key: 'diecaster',
+    featured: true,
+    type: 'fullstack',
+    name: 'Diecaster',
+    stack: ['Laravel','php','JavaScript', 'MySQL'],
+    description: {
+      id: 'Diecaster adalah website yang diperuntukkan khusus untuk kalangan pecinta diecast. Diecaster memiliki beberapa fitur utama seperti forum komunitas, event komunitas, dan koleksi diecast pribadi. Saya mengembangkan website ini secara full-stack bersama dengan dua teman saya.',
+      en: 'Diecaster is a website designed specifically for diecast enthusiasts. It features several key components, including a community forum, community events, and a personal diecast collection. I developed this full-stack website along with my two friends.',
+    },
+    images: ['diecaster-1.png', 'diecaster-2.png', 'diecaster-3.png','diecaster-4','diecaster-5'],
+    githubUrl: 'https://github.com/ansellev/Project-Diecaster-WebProgramming',
+    demoUrl: 'https://diecaster.web.id/',
   },
 ]

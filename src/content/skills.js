@@ -16,7 +16,7 @@ export const skillGroups = [
   {
     key: 'qa',
     label: 'QA/QC Automation',
-    items: ['Selenium WebDriver', 'Jest', 'Grafana', 'k6'],
+    items: ['Selenium WebDriver', 'Jest', 'Grafana', 'k6','Prometheus'],
   },
   {
     key: 'tools',
